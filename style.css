@@ -1,0 +1,545 @@
+/* --- 1. VARIABLES & THEME --- */
+:root {
+    /* Main Colors - Violet & Teal */
+    --bg-main: #f8f9fd;
+    --bg-card: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+
+    --primary: #6366f1;
+    /* Violet */
+    --primary-hover: #4f46e5;
+    --secondary: #0ea5e9;
+    /* Sky Blue */
+
+    --success: #10b981;
+    /* Emerald Green */
+    --danger: #f43f5e;
+    /* Rose Red */
+
+    --border: #e2e8f0;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+    --radius: 16px;
+}
+
+/* Dark Mode Overrides */
+body.dark-mode {
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border: #334155;
+}
+
+/* --- 2. GLOBAL RESET --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- 3. LAYOUT STRUCTURE --- */
+.app-layout {
+    display: flex;
+    height: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-card);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    transition: background-color 0.3s;
+}
+
+.logo h2 {
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    background-clip: text;
+    /* Standard property */
+    -webkit-background-clip: text;
+    /* Vendor prefix for Safari/Chrome compatibility */
+    color: transparent;
+    font-size: 1.5rem;
+    margin-bottom: 2.5rem;
+    font-weight: 800;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex: 1;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    text-align: left;
+    padding: 1rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+}
+
+.nav-btn:hover {
+    background-color: var(--bg-main);
+    color: var(--primary);
+}
+
+.nav-btn.active {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+#theme-btn {
+    padding: 0.8rem;
+    cursor: pointer;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    width: 100%;
+    transition: 0.2s;
+}
+
+#theme-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+    position: relative;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+/* --- 4. BUTTONS & INPUTS --- */
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    transition: transform 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    padding: 0.8rem 1.2rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary);
+}
+
+/* --- 5. DASHBOARD CARDS --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Abstract decoration circle */
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), transparent);
+    opacity: 0.1;
+}
+
+.big-number {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-top: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.income .big-number {
+    color: var(--success);
+}
+
+.expense .big-number {
+    color: var(--danger);
+}
+
+/* Chart Area */
+.chart-container {
+    height: 300px;
+    position: relative;
+    width: 100%;
+    background: var(--bg-card);
+    padding: 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+/* --- 6. FILTERS & SEARCH --- */
+.filters-container {
+    background: var(--bg-card);
+    padding: 1rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    align-items: center;
+}
+
+.search-wrapper {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    color: var(--text-secondary);
+    pointer-events: none;
+    display: flex;
+}
+
+#search {
+    width: 100%;
+    padding: 12px 12px 12px 45px;
+    border: 2px solid var(--bg-main);
+    background: var(--bg-main);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.2s;
+    color: var(--text-primary);
+}
+
+#search:focus {
+    border-color: var(--primary);
+    background: var(--bg-card);
+}
+
+/* --- 7. TRANSACTION LIST (Dynamic Styles) --- */
+.transaction-list {
+    list-style: none;
+    padding-bottom: 50px;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-top: 2rem;
+}
+
+.transaction-item {
+    background: var(--bg-card);
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.transaction-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.t-info {
+    display: flex;
+    align-items: center;
+}
+
+.t-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-right: 15px;
+}
+
+/* Dynamic Variants for JS injection */
+.t-icon.income {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+}
+
+.t-icon.expense {
+    background-color: rgba(244, 63, 94, 0.1);
+    color: var(--danger);
+}
+
+.t-amount.income {
+    color: var(--success);
+}
+
+.t-amount.expense {
+    color: var(--danger);
+}
+
+.t-desc {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.t-meta {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.t-right {
+    text-align: right;
+}
+
+.t-amount {
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.delete-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    cursor: pointer;
+    margin-top: 5px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: rgba(244, 63, 94, 0.05);
+}
+
+/* --- 8. MODAL --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: var(--radius);
+    width: 90%;
+    max-width: 400px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.close-modal {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+}
+
+input,
+select {
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-size: 1rem;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 1rem;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+/* --- 9. MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        height: 70px;
+        flex-direction: row;
+        padding: 0.5rem;
+        z-index: 100;
+        border-top: 1px solid var(--border);
+        border-right: none;
+        justify-content: space-around;
+    }
+
+    .logo,
+    .theme-toggle-container {
+        display: none;
+    }
+
+    main {
+        padding-bottom: 90px;
+        padding-top: 1rem;
+    }
+
+    header {
+        margin-bottom: 1.5rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .nav-links {
+        flex-direction: row;
+        justify-content: space-around;
+        width: 100%;
+    }
+
+    .nav-btn {
+        flex-direction: column;
+        font-size: 0.7rem;
+        padding: 5px;
+        gap: 4px;
+        background: none !important;
+        color: var(--text-secondary);
+        box-shadow: none !important;
+        justify-content: center;
+    }
+
+    .nav-btn.active {
+        color: var(--primary);
+    }
+
+    .nav-btn span {
+        font-size: 1.4rem;
+    }
+
+    .filters-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+}

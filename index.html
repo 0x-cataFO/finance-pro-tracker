@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinancePro | Smart Budget</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>💸 FinancePro</h2>
+            </div>
+
+            <div class="nav-links">
+                <button class="nav-btn active" onclick="switchView('dashboard')">
+                    <span>📊</span> Dashboard
+                </button>
+                <button class="nav-btn" onclick="switchView('transactions')">
+                    <span>📝</span> Transactions
+                </button>
+            </div>
+
+            <div class="theme-toggle-container">
+                <button id="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+            </div>
+        </nav>
+
+        <main>
+            <header>
+                <h1 id="page-title">Dashboard</h1>
+                <button class="btn-primary" onclick="openModal()">
+                    <span>+</span> Add New
+                </button>
+            </header>
+
+            <div id="dashboard-view" class="view">
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Balance</h3>
+                        <p id="total-balance" class="big-number">$0.00</p>
+                    </div>
+                    <div class="stat-card income">
+                        <h3>Income</h3>
+                        <p id="total-income" class="big-number">+$0.00</p>
+                    </div>
+                    <div class="stat-card expense">
+                        <h3>Expense</h3>
+                        <p id="total-expense" class="big-number">-$0.00</p>
+                    </div>
+                </section>
+
+                <section class="chart-container">
+                    <canvas id="expenseChart"></canvas>
+                </section>
+            </div>
+
+            <div id="transactions-view" class="view hidden">
+
+                <div class="filters-container">
+                    <div class="search-wrapper">
+                        <span class="search-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </span>
+                        <input type="text" id="search" placeholder="Search transactions..."
+                            onkeyup="filterTransactions()">
+                    </div>
+                    <button class="btn-secondary" onclick="exportCSV()">⬇ Export CSV</button>
+                </div>
+
+                <ul id="full-transaction-list" class="transaction-list">
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add Transaction</h2>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label for="desc">Description</label>
+                    <input type="text" id="desc" placeholder="e.g. Salary, Rent" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount ($)</label>
+                    <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="type">Type</label>
+                        <select id="type">
+                            <option value="expense">Expense</option>
+                            <option value="income">Income</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Housing">Housing</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                            <option value="Salary">Salary</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Save Transaction</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
